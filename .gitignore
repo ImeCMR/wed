@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Not part of the website
+*.pdf
+*.pptx
+design-canvas/
+my_assets/
