@@ -327,8 +327,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .gift-line { font-size: 28px; line-height: 1.3; margin: 28px 12px 0; text-align: center; }
 
 /* Gold signature names in the welcome card (each animated letter gets the gold fill) */
-.frame-card .sign { color: #b08a3e; }
-.frame-card .sign .ltr { background: linear-gradient(170deg, #8f6a28 0%, #d4b062 40%, #f0d998 55%, #b8913f 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.frame-card .sign { color: #111; }
 /* Gold double border on the welcome card */
 .frame-card .frame-svg path:first-child { stroke: #c39a45; }
 .frame-card .frame-svg path:nth-child(2) { stroke: #d8b66a; }
@@ -380,3 +379,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .savedate .cal-grid .dow { font-weight: 600; }
 .savedate .std { font-weight: 500; }
 .savedate .std small { font-weight: 600; }
+
+/* "OPEN" hint: the pulse animation kept it visible while the envelope slid away */
+#envelope.open .open-hint { animation: none; opacity: 0; transition: opacity .15s; }
+
+/* Thank You: one smooth handwritten-style wipe instead of letters popping in */
+.thanks[data-reveal] {
+  display: inline-block; padding: 0 .3em .15em;
+  transform: translateY(10px);
+  -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%); mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+  -webkit-mask-size: 260% 100%; mask-size: 260% 100%;
+  -webkit-mask-position: 100% 0; mask-position: 100% 0;
+  transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1), -webkit-mask-position 2.2s cubic-bezier(.45, .05, .3, 1), mask-position 2.2s cubic-bezier(.45, .05, .3, 1);
+}
+.thanks[data-reveal].in { transform: none; -webkit-mask-position: 0 0; mask-position: 0 0; }
