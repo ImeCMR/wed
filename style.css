@@ -330,3 +330,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Gold signature names in the welcome card (each animated letter gets the gold fill) */
 .frame-card .sign { color: #b08a3e; }
 .frame-card .sign .ltr { background: linear-gradient(170deg, #8f6a28 0%, #d4b062 40%, #f0d998 55%, #b8913f 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* Gold double border on the welcome card */
+.frame-card .frame-svg path:first-child { stroke: #c39a45; }
+.frame-card .frame-svg path:nth-child(2) { stroke: #d8b66a; }
