@@ -507,6 +507,8 @@ function layoutEnvelope() {
     k *= 0.92;
   }
 }
+// "TAP" on touch screens, "CLICK" with a mouse
+$(".open-hint").textContent = matchMedia("(hover: none) and (pointer: coarse)").matches ? "TAP TO OPEN" : "CLICK TO OPEN";
 layoutEnvelope();
 // Reveal once fonts are in (so the names don't re-size after showing), but never wait more than 0.8s
 Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 800))])
