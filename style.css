@@ -361,3 +361,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (min-aspect-ratio: 16/10) and (max-height: 820px) {
   .hero-names { font-size: clamp(44px, 8.5vh, 72px); margin-top: 2.5vh; }
 }
+
+/* Hero on wide screens (laptops/desktops): show the whole couple photo, never crop the feet.
+   The section takes the photo's own shape and the names sit on one line in the light above. */
+@media (min-aspect-ratio: 1/1) and (min-width: 700px) {
+  .hero { min-height: 0; aspect-ratio: 1672 / 941; }
+  .hero-inner { min-height: 0; padding-top: 3.2vw; }
+  .hero .bg { height: 100%; object-position: 50% 50%; }
+  .the-wedding-of { margin-top: 0; }
+  .hero-names { font-size: clamp(40px, 4.6vw, 80px); margin-top: 1.2vw; white-space: nowrap; }
+  .hero-names > span { display: inline; }
+  .hero-names .amp { margin: 0 .3em; }
+}
