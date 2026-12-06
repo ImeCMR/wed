@@ -332,15 +332,6 @@ $("#timeline").innerHTML = CONFIG.timeline
   .join("");
 
 
-$("#hotels").innerHTML = CONFIG.accommodation.hotels
-  .map((h) => `<div class="hotel">
-      <svg class="mini-div" viewBox="0 0 60 6" aria-hidden="true"><path d="M0 3h26M34 3h26" stroke="#a9a397" stroke-width=".7"/><path d="M30 .6l2.4 2.4L30 5.4 27.6 3z" fill="none" stroke="#a9a397" stroke-width=".7"/></svg>
-      <h4 data-letters>${h.name}</h4>
-      <p class="tiny-text" data-reveal>${h.text}</p>
-      <a class="notch-btn" href="${h.url}" target="_blank" rel="noopener" data-frame data-reveal>BOOK HERE</a>
-    </div>`)
-  .join("");
-
 /* ---------- Letter animations ----------
    data-letters          random-order blur-in (script lines, hero)
    data-letters="ltr"    left-to-right type-in (headings, as in the reference)
