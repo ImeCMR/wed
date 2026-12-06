@@ -335,3 +335,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .frame-card .frame-svg path:nth-child(2) { stroke: #d8b66a; }
 /* Less empty space under "Thank You" */
 .closing { padding-bottom: 36px; }
+/* Tighter venue section */
+.venue { padding-bottom: 32px; }
