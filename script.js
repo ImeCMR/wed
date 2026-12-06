@@ -51,7 +51,7 @@ const CONFIG = {
     deadline: "20 DECEMBER, 2026",
     email: "sewminiandimesh@example.com",
     // Google Apps Script web-app URL (see rsvp-sheet/README.md). Each reply adds a row: Name | Response.
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbxqk_OAwCBTPOAiU2ZIjO2aLN_zWWxIQkiGpPeLkLwHydIvGLIuKhXg1XVhqqNaPj5ENg/exec",
   },
 
   registry: {
