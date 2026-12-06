@@ -390,13 +390,17 @@ async function buildTorn(el) {
   // torn outline as a percentage polygon (plain CSS clip-path renders the same in every browser)
   const pts = [];
   const pct = (x, y) => `${f1((x / W) * 100)}% ${f1((y / H) * 100)}%`;
-  // When tucked under the section above, keep the top tear shallow (~22px on any screen) so it never covers text
   const overlap = "overlapTop" in el.dataset;
-  const ampTop = overlap ? Math.min(amp, (22 * W) / Math.max(1, el.offsetWidth)) : amp;
-  for (let x = 0; x <= W; x += 3) pts.push(pct(x, tornEdge(nTop, x, 2, ampTop, 1) + (r() - 0.5) * 3));
+  for (let x = 0; x <= W; x += 3) pts.push(pct(x, tornEdge(nTop, x, 2, amp, 1) + (r() - 0.5) * 3));
   for (let x = W; x >= 0; x -= 3) pts.push(pct(x, tornEdge(nBot, x, H - 2, amp, -1) + (r() - 0.5) * 3));
   // Tuck the torn top edge up into the section above, so no gap shows between them
-  if (overlap) el.style.marginTop = `-${f1(((ampTop + 4) / W) * 100)}%`;
+  if (overlap) {
+    // Tuck the torn top into the section above, and give that section room so its text stays clear
+    const px = ((amp + 4) / W) * el.offsetWidth;
+    el.style.marginTop = `-${px.toFixed(1)}px`;
+    const prev = el.closest("section, footer")?.previousElementSibling;
+    if (prev) prev.style.paddingBottom = `${Math.round(60 + px)}px`;
+  }
   const src = await resolvePhoto(key);
   el.innerHTML = `<div class="torn-clip" style="aspect-ratio:${W} / ${H};clip-path:polygon(${pts.join(",")})"><img src="${src}" alt=""></div>`;
 }
