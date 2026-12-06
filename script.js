@@ -50,8 +50,8 @@ const CONFIG = {
   rsvp: {
     deadline: "20 DECEMBER, 2026",
     email: "sewminiandimesh@example.com",
-    // Google Apps Script web-app URL (see rsvp-sheet/README.md). Each reply adds a row: Name | Response.
-    endpoint: "https://script.google.com/macros/s/AKfycbxqk_OAwCBTPOAiU2ZIjO2aLN_zWWxIQkiGpPeLkLwHydIvGLIuKhXg1XVhqqNaPj5ENg/exec",
+    // RSVPs go to the Vercel function in api/rsvp.js, which adds the guest's password and writes to the Google Sheet
+    endpoint: "/api/rsvp",
   },
 
   registry: {
@@ -553,11 +553,11 @@ $("#rsvpForm").addEventListener("submit", async (e) => {
     if (CONFIG.rsvp.endpoint) {
       const data = new FormData(form);
       const response = data.get("attending") === "Joyfully accepts" ? "Accept" : "Decline";
-      await fetch(CONFIG.rsvp.endpoint, {
+      const res = await fetch(CONFIG.rsvp.endpoint, {
         method: "POST",
-        mode: "no-cors", // Apps Script doesn't send CORS headers; the row is still written
         body: new URLSearchParams({ name: String(data.get("name") || "").trim(), response }),
       });
+      if (!res.ok) throw new Error(`RSVP failed: ${res.status}`);
     }
     msg.textContent = "Thank you! Your response has been received.";
     form.reset();

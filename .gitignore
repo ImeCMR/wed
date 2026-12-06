@@ -6,3 +6,7 @@
 *.pptx
 design-canvas/
 my_assets/
+
+# Local secrets (never commit)
+.secrets/
+.vercel/
