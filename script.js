@@ -29,8 +29,13 @@ const CONFIG = {
   },
 
   timeline: [
-    { time: "09:00 AM ONWARDS", label: "Reception to follow", icon: "dinner" },
-    { time: "09:30 AM", label: "Poruwa Ceremony", icon: "rings" },
+    { time: "08:00 AM", label: "Guest Arrival", icon: "arrival" },
+    { time: "09:00 AM", label: "Wedding Ceremony", icon: "rings" },
+    { time: "10:00 AM", label: "Congratulations & Group Photos", icon: "camera" },
+    { time: "12:00 PM", label: "Lunch Reception", icon: "dinner" },
+    { time: "02:00 PM", label: "Couple Entrance & First Dance", icon: "music" },
+    { time: "03:30 PM", label: "Cake Cutting Ceremony", icon: "cake" },
+    { time: "05:00 PM", label: "Closing & Farewell", icon: "car" },
   ],
 
   attire: {
