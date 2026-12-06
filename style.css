@@ -399,3 +399,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Reserve the scrollbar's space from the start, so the page (and couple photo) doesn't jump when the envelope unlocks scrolling */
 html { overflow-y: scroll; }
+
+/* Envelope: stay hidden until the script has sized the lace and placed the seal, then fade in.
+   (On a slow connection the page could paint before the script ran, so the seal jumped into place.) */
+#envelope:not(.ready) .flap, #envelope:not(.ready) .pocket { opacity: 0; }
+#envelope:not(.ready) .open-hint { visibility: hidden; }
+#envelope.ready .flap, #envelope.ready .pocket { animation: envIn .45s ease-out; }
+@keyframes envIn { from { opacity: 0; } }

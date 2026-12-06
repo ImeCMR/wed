@@ -506,6 +506,9 @@ function layoutEnvelope() {
   }
 }
 layoutEnvelope();
+// Reveal once fonts are in (so the names don't re-size after showing), but never wait more than 0.8s
+Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 800))])
+  .then(() => { if (!env.classList.contains("open")) layoutEnvelope(); requestAnimationFrame(() => env.classList.add("ready")); });
 let resizeT;
 window.addEventListener("resize", () => {
   clearTimeout(resizeT);
