@@ -95,7 +95,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   transition: transform .3s ease;
 }
 .seal svg { width: 100%; height: 100%; overflow: visible; display: block; }
-.seal:hover { transform: translate(-50%, -50%) scale(1.02); }
+/* no hover zoom: the pointer is usually resting where the seal appears (right after the password
+   button / a tap), which made the seal visibly grow by itself when the page opened */
 .seal:active { transform: translate(-50%, -50%) scale(.97); }
 
 .open-hint {
