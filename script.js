@@ -390,7 +390,8 @@ async function buildTorn(el) {
   // torn outline as a percentage polygon (plain CSS clip-path renders the same in every browser)
   const pts = [];
   const pct = (x, y) => `${f1((x / W) * 100)}% ${f1((y / H) * 100)}%`;
-  for (let x = 0; x <= W; x += 3) pts.push(pct(x, tornEdge(nTop, x, 2, amp, 1) + (r() - 0.5) * 3));
+  if ("flatTop" in el.dataset) pts.push(pct(0, 0), pct(W, 0)); // straight top: joins the section above
+  else for (let x = 0; x <= W; x += 3) pts.push(pct(x, tornEdge(nTop, x, 2, amp, 1) + (r() - 0.5) * 3));
   for (let x = W; x >= 0; x -= 3) pts.push(pct(x, tornEdge(nBot, x, H - 2, amp, -1) + (r() - 0.5) * 3));
   const src = await resolvePhoto(key);
   el.innerHTML = `<div class="torn-clip" style="aspect-ratio:${W} / ${H};clip-path:polygon(${pts.join(",")})"><img src="${src}" alt=""></div>`;
