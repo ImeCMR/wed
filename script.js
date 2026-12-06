@@ -381,7 +381,7 @@ async function buildTorn(el) {
   const key = el.dataset.photoTorn;
   const seed = +el.dataset.seed || 1;
   // Full-width photos: keep the designed shape on phones, but never taller than ~70% of the screen.
-  const ratio = Math.max(0.3, Math.min(+el.dataset.ratio || 0.6, (window.innerHeight * 0.7) / Math.max(1, window.innerWidth)));
+  const ratio = Math.max(0.3, Math.min(+el.dataset.ratio || 0.6, (window.innerHeight * (+el.dataset.maxVh || 0.7)) / Math.max(1, window.innerWidth)));
   const W = 1000, H = Math.round(W * ratio);
   const amp = Math.max(28, H * 0.09);
   const nTop = { big: noise1D(seed), mid: noise1D(seed + 1), jag: noise1D(seed + 2) };
