@@ -72,7 +72,7 @@ const CONFIG = {
     venue: "assets/photos/venue.jpg",
     accommodation: "assets/photos/accommodation.jpg",
     registry: "assets/photos/registry.jpg",
-    footer: "assets/photos/footer.jpg",
+    footer: "assets/photos/footer.jpg?v=2",
   },
 };
 CONFIG.coupleSignature = `${CONFIG.partner1} & ${CONFIG.partner2}`;
