@@ -406,3 +406,12 @@ html { overflow-y: scroll; }
 #envelope:not(.ready) .open-hint { visibility: hidden; }
 #envelope.ready .flap, #envelope.ready .pocket { animation: envIn .45s ease-out; }
 @keyframes envIn { from { opacity: 0; } }
+
+/* WhatsApp contact buttons in the RSVP section */
+.contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 2px auto 10px; max-width: 420px; }
+.wa { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border: 1px solid #b7a898; border-radius: 24px; background: #fff; color: #1d1b19; text-decoration: none; text-align: left; transition: background .2s, border-color .2s; }
+.wa:hover { background: #f4f1ec; border-color: #8c7d6c; }
+.wa svg { width: 22px; height: 22px; color: #25a244; flex: none; }
+.wa span { display: flex; flex-direction: column; line-height: 1.25; }
+.wa b { font-family: var(--f-geo); font-weight: 600; font-size: 13px; }
+.wa i { font-style: normal; font-family: var(--f-geo); font-size: 12px; color: #55504a; letter-spacing: .02em; }

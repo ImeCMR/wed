@@ -49,7 +49,6 @@ const CONFIG = {
 
   rsvp: {
     deadline: "20 DECEMBER, 2026",
-    email: "sewminiandimesh@example.com",
     // RSVPs go to the Vercel function in api/rsvp.js, which adds the guest's password and writes to the Google Sheet
     endpoint: "/api/rsvp",
   },
@@ -120,7 +119,6 @@ $$("[data-bind]").forEach((el) => {
   const v = get(el.dataset.bind);
   if (v != null) el.textContent = v;
 });
-$("#mailLink").href = `mailto:${CONFIG.rsvp.email}`;
 $("#mapLink").href = CONFIG.venue.mapUrl;
 
 /* ---------- Photos (local file → placeholder fallback) ---------- */
@@ -549,6 +547,25 @@ function toggleMusic() {
 player.addEventListener("click", toggleMusic);
 fab.addEventListener("click", toggleMusic);
 
+/* ---------- WhatsApp contacts (numbers come from the server, not from this file) ---------- */
+fetch("/api/contacts")
+  .then((r) => (r.ok ? r.json() : []))
+  .then((list) => {
+    const box = $("#contacts");
+    list.forEach((c) => {
+      const a = document.createElement("a");
+      a.className = "wa";
+      a.href = `https://wa.me/${c.wa}`;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg><span><b></b><i></i></span>`;
+      $("b", a).textContent = c.name;
+      $("i", a).textContent = c.display;
+      box.appendChild(a);
+    });
+  })
+  .catch(() => {});
+
 /* ---------- RSVP ---------- */
 $("#rsvpForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -569,7 +586,7 @@ $("#rsvpForm").addEventListener("submit", async (e) => {
     msg.textContent = "Thank you! Your response has been received.";
     form.reset();
   } catch {
-    msg.textContent = `Something went wrong — please email us at ${CONFIG.rsvp.email}.`;
+    msg.textContent = "Something went wrong — please message us on WhatsApp instead.";
   } finally {
     btn.disabled = false;
   }
