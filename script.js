@@ -50,7 +50,7 @@ const CONFIG = {
   rsvp: {
     deadline: "20 DECEMBER, 2026",
     email: "sewminiandimesh@example.com",
-    // Optional: a form endpoint (e.g. Formspree / Google Apps Script URL). Leave empty to just show a thank-you message.
+    // Google Apps Script web-app URL (see rsvp-sheet/README.md). Each reply adds a row: Name | Response.
     endpoint: "",
   },
 
@@ -542,7 +542,13 @@ $("#rsvpForm").addEventListener("submit", async (e) => {
   btn.disabled = true;
   try {
     if (CONFIG.rsvp.endpoint) {
-      await fetch(CONFIG.rsvp.endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      const data = new FormData(form);
+      const response = data.get("attending") === "Joyfully accepts" ? "Accept" : "Decline";
+      await fetch(CONFIG.rsvp.endpoint, {
+        method: "POST",
+        mode: "no-cors", // Apps Script doesn't send CORS headers; the row is still written
+        body: new URLSearchParams({ name: String(data.get("name") || "").trim(), response }),
+      });
     }
     msg.textContent = "Thank you! Your response has been received.";
     form.reset();
