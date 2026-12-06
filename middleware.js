@@ -77,8 +77,9 @@ function lockPage(wrong) {
   body{display:grid;place-items:center;padding:24px;background:#efede8 url("/assets/paper/paper.png");color:#1d1b19;font-family:Poppins,system-ui,sans-serif;text-align:center}
   .card{width:min(360px,100%)}
   .script{font-family:"Pinyon Script",cursive;font-size:30px;margin:0}
-  h1{font-family:"Noto Serif Display",serif;font-weight:300;font-size:clamp(40px,12vw,54px);line-height:1.05;margin:14px 0 6px;letter-spacing:.01em}
-  .date{font-size:12px;letter-spacing:.3em;margin:0 0 34px;color:#55504a}
+  h1{font-family:"Noto Serif Display",serif;font-weight:300;font-size:clamp(40px,12vw,54px);line-height:1.05;margin:14px 0 36px;letter-spacing:.01em}
+  h1 span{display:block}
+  h1 .amp{font-size:.8em;line-height:1.1}
   label{display:block;font-size:12px;letter-spacing:.14em;margin-bottom:10px;color:#55504a}
   input{width:100%;height:46px;border:1px solid #cfc9bf;border-radius:23px;background:#fbfaf7;padding:0 18px;font:inherit;font-size:16px;text-align:center;outline:none}
   input:focus{border-color:#a08c6c}
@@ -87,8 +88,7 @@ function lockPage(wrong) {
 </style></head>
 <body><main class="card">
   <p class="script">The Wedding of</p>
-  <h1>Sewmini &amp; Imesh</h1>
-  <p class="date">20 . 01 . 2027</p>
+  <h1><span>Sewmini</span><span class="amp">&amp;</span><span>Imesh</span></h1>
   <form method="post" action="/unlock">
     <label for="code">PLEASE ENTER YOUR PASSWORD</label>
     <input id="code" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" required autofocus>
