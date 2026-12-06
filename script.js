@@ -68,7 +68,7 @@ const CONFIG = {
   photos: {
     hero: "assets/photos/couple.jpg",
     sleeve: "assets/photos/sleeve.jpg",
-    story: "assets/photos/hands.jpg",
+    story: "assets/photos/hands.jpg?v=2",
     venue: "assets/photos/venue.jpg",
     accommodation: "assets/photos/accommodation.jpg",
     registry: "assets/photos/registry.jpg",
