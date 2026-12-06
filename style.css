@@ -384,7 +384,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 #envelope.open .open-hint { animation: none; opacity: 0; transition: opacity .15s; }
 
 /* Thank You: one smooth handwritten-style wipe instead of letters popping in */
-.thanks[data-reveal] {
+.thanks[data-reveal], .sign[data-reveal] {
   display: inline-block; padding: 0 .3em .15em;
   transform: translateY(10px);
   -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%); mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
@@ -392,4 +392,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   -webkit-mask-position: 100% 0; mask-position: 100% 0;
   transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1), -webkit-mask-position 2.2s cubic-bezier(.45, .05, .3, 1), mask-position 2.2s cubic-bezier(.45, .05, .3, 1);
 }
-.thanks[data-reveal].in { transform: none; -webkit-mask-position: 0 0; mask-position: 0 0; }
+.thanks[data-reveal].in, .sign[data-reveal].in { transform: none; -webkit-mask-position: 0 0; mask-position: 0 0; }
+.sign[data-reveal] { transition-delay: .5s; }
