@@ -1,6 +1,6 @@
 // Vercel Routing Middleware: every request is checked here, on Vercel's servers, before any
-// page, photo or script is sent. Guests unlock once with their personal password; the browser
-// then keeps a cookie so they are not asked again.
+// page, photo or script is sent. Guests enter their personal password every time they open
+// or refresh the site.
 //
 // Passwords live in the Vercel project's Environment Variable GUEST_CODES, separated by commas
 // or new lines. Each entry is either just the password, or "password: note" (the note is only
@@ -13,15 +13,25 @@ export const config = { matcher: "/:path*" };
 const COOKIE = "guest";
 const OPEN_PATHS = ["/assets/paper/", "/favicon.ico"]; // harmless textures used by the lock screen
 
+// The password is asked on every visit and every refresh:
+//  - "guest" (ends when the browser closes) lets photos, scripts and the RSVP through
+//  - "pass" is a one-time ticket for opening the page right after unlocking: it is cleared
+//    as soon as the page is served, and expires by itself after a few seconds anyway
+const PASS = "pass";
+const cookieOpts = "Path=/; HttpOnly; Secure; SameSite=Lax";
+
 function unlockedResponse(code, to = "/") {
-  return new Response(null, {
-    status: 303,
-    headers: {
-      Location: to,
-      "Set-Cookie": `${COOKIE}=${encodeURIComponent(code)}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`,
-      "Cache-Control": "no-store",
-    },
-  });
+  const headers = new Headers({ Location: to, "Cache-Control": "no-store" });
+  headers.append("Set-Cookie", `${COOKIE}=${encodeURIComponent(code)}; ${cookieOpts}`);
+  headers.append("Set-Cookie", `${PASS}=1; Max-Age=15; ${cookieOpts}`);
+  return new Response(null, { status: 303, headers });
+}
+
+// Continue to the site, but use up the one-time ticket
+function continueAndClearPass() {
+  const headers = new Headers({ "x-middleware-next": "1", "Cache-Control": "no-store" });
+  headers.append("Set-Cookie", `${PASS}=; Max-Age=0; ${cookieOpts}`);
+  return new Response(null, { headers });
 }
 
 export default async function middleware(request) {
@@ -42,11 +52,14 @@ export default async function middleware(request) {
   const fromLink = codes.get((url.searchParams.get("code") || "").trim().toLowerCase());
   if (fromLink) return unlockedResponse(fromLink, url.pathname);
 
-  // Already unlocked?
-  if (codes.has(readCookie(request, COOKIE).toLowerCase())) return; // continue to the site
-
+  const unlocked = codes.has(readCookie(request, COOKIE).toLowerCase());
   const wantsPage = request.method === "GET" && (request.headers.get("accept") || "").includes("text/html");
-  if (wantsPage) return lockPage(false);
+
+  // Opening/refreshing the page: only straight after entering the password
+  if (wantsPage) return unlocked && readCookie(request, PASS) ? continueAndClearPass() : lockPage(false);
+
+  // Photos, scripts, RSVP: fine once unlocked in this browser session
+  if (unlocked) return;
   return new Response("Locked", { status: 401, headers: { "Cache-Control": "no-store" } });
 }
 
