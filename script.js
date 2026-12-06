@@ -459,7 +459,9 @@ const flapImg = $(".flap-img");
 const FLAP = { w: 1672, tipX: 837, tipY: 770, lift: 16 };
 
 function layoutEnvelope() {
-  const W = window.innerWidth, H = window.innerHeight;
+  // Use the envelope's own size: on PCs the scrollbar takes ~15px, so window.innerWidth is wider
+  // than the envelope and the seal sat off the lace tip
+  const W = env.clientWidth || window.innerWidth, H = env.clientHeight || window.innerHeight;
   // Tip target: ~59% down on tall screens, up to ~68% on wide ones (continuous, no breakpoint jump).
   const aspect = W / H;
   const tipFrac = Math.min(0.68, Math.max(0.59, 0.59 + (aspect - 0.6) * 0.09));
