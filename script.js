@@ -559,7 +559,7 @@ function openEnvelope() {
   window.scrollTo(0, 0);
   env.classList.add("open");
   playMusic();
-  setTimeout(() => $$(".hero [data-letters]").forEach((el) => el.classList.add("in")), 380);
+  setTimeout(() => $$(".hero [data-letters]").forEach((el) => el.classList.add("in")), 750);
   setTimeout(() => {
     env.classList.add("gone");
     document.body.classList.remove("locked");
