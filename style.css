@@ -393,4 +393,4 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Footer photo: full width, sitting directly under the RSVP section (no gap above) */
 .closing { padding-top: 0; }
-.closing .torn-holder { margin-top: 0; max-width: none; }
+.closing .torn-holder { margin-top: 0; max-width: none; z-index: 1; }
