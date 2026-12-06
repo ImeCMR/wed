@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,300&family=Josefin+Sans:wght@600&family=Noto+Serif+Display:wght@200;300&family=Pinyon+Script&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/envelope/flap.webp" as="image">
   <link rel="preload" href="assets/envelope/bottom.jpg" as="image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="locked">
 
@@ -89,6 +89,8 @@
 
     <!-- Save the date -->
     <section class="savedate">
+      <img class="bg savedate-backdrop" data-photo="story" alt="" aria-hidden="true">
+      <div class="savedate-col">
       <img class="bg" data-photo="story" alt="Oil painting of the couple holding hands among rose petals">
       <div class="shade savedate-shade"></div>
       <div class="savedate-inner">
@@ -107,6 +109,7 @@
         <div><b id="cdH">00</b><span>HOURS</span></div><em>:</em>
         <div><b id="cdM">00</b><span>MINUTES</span></div><em>:</em>
         <div class="sec"><b id="cdS">00</b><span>SECONDS</span></div>
+      </div>
       </div>
       </div>
     </section>
@@ -162,6 +165,6 @@
   <button class="music-fab" id="musicFab" aria-label="Pause music">&#9835;</button>
   <audio id="audio" loop preload="none"></audio>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
