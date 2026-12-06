@@ -373,3 +373,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hero-names > span { display: inline; }
   .hero-names .amp { margin: 0 .3em; }
 }
+
+/* Bolder calendar text for readability over the painting */
+.savedate .cal-head { font-weight: 500; }
+.savedate .cal-grid { font-weight: 600; font-size: 12px; }
+.savedate .cal-grid .dow { font-weight: 600; }
