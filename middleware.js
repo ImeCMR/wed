@@ -11,7 +11,7 @@ import { parseCodes, readCookie } from "./lib/guests.js";
 export const config = { matcher: "/:path*" };
 
 const COOKIE = "guest";
-const OPEN_PATHS = ["/assets/paper/", "/favicon.ico"]; // harmless textures used by the lock screen
+const OPEN_PATHS = ["/assets/paper/", "/favicon.ico", "/share/"]; // lock-screen textures + link-preview image
 
 // The password is asked on every visit and every refresh:
 //  - "guest" (ends when the browser closes) lets photos, scripts and the RSVP through
@@ -45,7 +45,7 @@ export default async function middleware(request) {
     const form = await request.formData();
     const code = codes.get(String(form.get("code") || "").trim().toLowerCase());
     if (code) return unlockedResponse(code);
-    return lockPage(true);
+    return lockPage(true, url.origin);
   }
 
   // Personal link, e.g. https://site/?code=sunflower-42  → unlock and tidy the address
@@ -53,22 +53,32 @@ export default async function middleware(request) {
   if (fromLink) return unlockedResponse(fromLink, url.pathname);
 
   const unlocked = codes.has(readCookie(request, COOKIE).toLowerCase());
-  const wantsPage = request.method === "GET" && (request.headers.get("accept") || "").includes("text/html");
+  // Pages (not files): browsers send Accept: text/html; link-preview bots (WhatsApp etc.) may not
+  const wantsPage = request.method === "GET" && ((request.headers.get("accept") || "").includes("text/html") || (!/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.startsWith("/api/")));
 
   // Opening/refreshing the page: only straight after entering the password
-  if (wantsPage) return unlocked && readCookie(request, PASS) ? continueAndClearPass() : lockPage(false);
+  if (wantsPage) return unlocked && readCookie(request, PASS) ? continueAndClearPass() : lockPage(false, url.origin);
 
   // Photos, scripts, RSVP: fine once unlocked in this browser session
   if (unlocked) return;
   return new Response("Locked", { status: 401, headers: { "Cache-Control": "no-store" } });
 }
 
-function lockPage(wrong) {
+function lockPage(wrong, origin) {
   const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Sewmini &amp; Imesh</title>
+<meta name="description" content="You're invited to our wedding · 20.01.2027">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${origin}/">
+<meta property="og:title" content="Sewmini &amp; Imesh">
+<meta property="og:description" content="You're invited to our wedding · 20.01.2027">
+<meta property="og:image" content="${origin}/share/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@300&family=Pinyon+Script&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -97,7 +107,7 @@ function lockPage(wrong) {
   </form>
 </main></body></html>`;
   return new Response(html, {
-    status: 401,
+    status: wrong ? 401 : 200, // 200 so link-preview bots read the tags above
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
   });
 }
