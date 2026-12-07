@@ -48,7 +48,7 @@ const CONFIG = {
   },
 
   rsvp: {
-    deadline: "20 DECEMBER, 2026",
+    deadline: "05 JANUARY, 2027",
     // RSVPs go to the Vercel function in api/rsvp.js, which adds the guest's password and writes to the Google Sheet
     endpoint: "/api/rsvp",
   },
