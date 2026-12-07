@@ -620,7 +620,7 @@ env.addEventListener("click", (e) => { if (e.target.closest(".flap, .pocket")) o
     W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(140, Math.max(45, (W * H) / 9000)));
+    const n = Math.round(Math.min(360, Math.max(130, (W * H) / 3200)));
     while (motes.length < n) motes.push(mote(false));
     motes.length = n;
   }
