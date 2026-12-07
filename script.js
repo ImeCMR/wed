@@ -63,7 +63,7 @@ const CONFIG = {
   blackAndWhite: false,
 
   // Drop your own files in assets/ with these names. Until then, placeholder photos are used.
-  music: "assets/music.mp3",
+  music: "assets/music.mp3?v=3",
   photos: {
     hero: "assets/photos/couple.jpg",
     sleeve: "assets/photos/sleeve.jpg",
