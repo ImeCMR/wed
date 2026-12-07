@@ -198,6 +198,8 @@ function sealSVG() {
     const wob = 1 + 0.018 * Math.sin(3 * t + 1.3) + 0.012 * Math.sin(7 * t + 0.4) + (r() - 0.5) * 0.006;
     d += (k ? "L" : "M") + f1(61 + 59 * wob * Math.cos(t)) + " " + f1(75 + 73 * wob * Math.sin(t));
   }
+  const petalD = "M0 -3C-8.5 -4 -12 -10.5 -9 -15.5C-6.5 -19.5 -2.2 -18.6 0 -16.6C2.2 -18.6 6.5 -19.5 9 -15.5C12 -10.5 8.5 -4 0 -3Z";
+  const petals = (attrs = "") => [0, 72, 144, 216, 288].map((rot) => `<path transform="translate(49 61) rotate(${rot})" d="${petalD}"${attrs}/>`).join("");
   return `<svg viewBox="-6 -6 134 162" aria-hidden="true">
     <defs>
       <radialGradient id="waxBody" cx=".36" cy=".28" r=".85">
@@ -227,9 +229,29 @@ function sealSVG() {
     <ellipse cx="61" cy="75" rx="43" ry="57" fill="url(#waxRecess)"/>
     <g clip-path="url(#recessClip)"><ellipse cx="62.5" cy="77" rx="43" ry="57" fill="none" stroke="#5c4012" stroke-opacity=".22" stroke-width="4" filter="url(#sealSoft)"/></g>
     <g filter="url(#sealRelief)"><ellipse cx="61" cy="75" rx="38.5" ry="52.5" fill="none" stroke="#fff" stroke-width="2"/></g>
-    <g transform="translate(61 78)">
-      <g filter="url(#sealRelief)"><path d="M0 20C-7 13 -26 2 -26 -11C-26 -20.5 -19 -26 -11.5 -26C-6 -26 -2 -23 0 -18.5C2 -23 6 -26 11.5 -26C19 -26 26 -20.5 26 -11C26 2 7 13 0 20Z" fill="#fff"/></g>
-      <path d="M0 20C-7 13 -26 2 -26 -11C-26 -20.5 -19 -26 -11.5 -26C-6 -26 -2 -23 0 -18.5C2 -23 6 -26 11.5 -26C19 -26 26 -20.5 26 -11C26 2 7 13 0 20Z" fill="none" stroke="#6e4f1a" stroke-opacity=".45" stroke-width=".8" stroke-linejoin="round"/>
+    <g transform="translate(61 75) scale(1.14) translate(-58 -80)">
+    <g filter="url(#sealRelief)">
+      <path d="M57 128C58 116 56 104 58 92C59 84 57 78 52 72" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M58 92C62 82 66 72 67 58" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M58.5 86C66 80 72 74 76 68" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M57 104C48 101 39 101 33 94C41 89 52 93 57 101Z" fill="#fff"/>
+      <path d="M58.5 100C64 93 74 90 82 92C78 99 68 104 58.5 102Z" fill="#fff"/>
+      <path d="M58 115C54 112 49 112 46 115C50 118 55 118 58 116Z" fill="#fff"/>
+      <g fill="#fff">${petals()}</g>
+      <circle cx="49" cy="61" r="6" fill="#fff"/>
+      <path d="M67 58C62 55 61 46 66 37C71 45 72 53 67 58Z" fill="#fff"/>
+      <path d="M67 58C63 58 60 54 61 50M67 58C71 58 73 54 72 50" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <path d="M76 68C71 65 70 57 74 49C80 56 81 63 76 68Z" fill="#fff"/>
+      <path d="M76 68C72 68 70 64 71 61M76 68C80 67 82 64 81 60" fill="none" stroke="#fff" stroke-width="1.5"/>
+    </g>
+    <g fill="none" stroke="#6e4f1a" stroke-opacity=".5" stroke-width=".65" stroke-linecap="round">
+      <path d="M38 96C45 97 51 99 56 102"/><path d="M60 100C66 97 72 95 78 94"/>
+      <circle cx="49" cy="61" r="3"/><circle cx="49" cy="61" r="6"/>
+      ${petals()}
+      <path d="M67 56C65 51 65 45 66 40M76 66C74 61 74 56 75 51M36 95C44 98 50 100 56 102M60 100C66 96 73 94 80 93"/>
+      <path d="M49 44V53M60 57L54 59M56 72L52 66M42 72L46 66M38 57L44 59M44.5 46.5L47 53M54 47L51 53M60 64L54.5 62M38 64L43.5 62"/>
+    </g>
+    <g fill="#7d5a22" fill-opacity=".5"><circle cx="48" cy="60" r=".8"/><circle cx="50.5" cy="61.5" r=".8"/><circle cx="48.6" cy="63" r=".8"/></g>
     </g>
   </svg>`;
 }
