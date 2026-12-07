@@ -601,3 +601,54 @@ function openEnvelope() {
 }
 $("#openBtn").addEventListener("click", openEnvelope);
 env.addEventListener("click", (e) => { if (e.target.closest(".flap, .pocket")) openEnvelope(); });
+
+/* ---------- Falling gold dust over the first photo ---------- */
+(() => {
+  const canvas = $(".gold-dust");
+  if (!canvas || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ctx = canvas.getContext("2d");
+  const hues = ["255,215,120", "255,228,160", "240,190,90", "255,240,200"];
+  let W = 0, H = 0, dpr = 1, motes = [], running = false, visible = true, last = 0;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  function mote(top) {
+    const r = Math.random() < 0.12 ? rand(1.6, 2.6) : rand(0.5, 1.5);
+    return { x: rand(0, W), y: top ? rand(-H, 0) : rand(0, H), r, vy: rand(10, 26) * (0.6 + r / 3), sway: rand(6, 18),
+      ph: rand(0, 6.28), sp: rand(0.4, 1.1), tw: rand(1.5, 4), c: hues[(Math.random() * hues.length) | 0] };
+  }
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(140, Math.max(45, (W * H) / 9000)));
+    while (motes.length < n) motes.push(mote(false));
+    motes.length = n;
+  }
+  function frame(t) {
+    if (!running) return;
+    const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    for (const m of motes) {
+      m.y += m.vy * dt; m.ph += m.sp * dt;
+      if (m.y > H + 6) Object.assign(m, mote(true), { y: -6 });
+      const x = m.x + Math.sin(m.ph) * m.sway;
+      const a = 0.45 + 0.55 * Math.abs(Math.sin(t / 1000 * m.tw + m.ph));
+      const g = ctx.createRadialGradient(x, m.y, 0, x, m.y, m.r * 3.2);
+      g.addColorStop(0, `rgba(${m.c},${a})`); g.addColorStop(0.35, `rgba(${m.c},${a * 0.45})`); g.addColorStop(1, `rgba(${m.c},0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, m.y, m.r * 3.2, 0, 6.283); ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  function update() {
+    const want = visible && !document.hidden;
+    if (want && !running) { running = true; last = 0; requestAnimationFrame(frame); }
+    else if (!want) running = false;
+  }
+  size();
+  new ResizeObserver(size).observe(canvas);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(canvas);
+  document.addEventListener("visibilitychange", update);
+  update();
+})();
