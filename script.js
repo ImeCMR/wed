@@ -188,7 +188,7 @@ function monogramSVG() {
 }
 $$(".monogram").forEach((m) => (m.innerHTML = monogramSVG()));
 
-/* ---------- Wax seal: lit relief in champagne wax ---------- */
+/* ---------- Wax seal: lit relief in gold wax ---------- */
 function sealSVG() {
   // irregular wax outline
   const r = rng(5);
@@ -203,31 +203,31 @@ function sealSVG() {
   return `<svg viewBox="-6 -6 134 162" aria-hidden="true">
     <defs>
       <radialGradient id="waxBody" cx=".36" cy=".28" r=".85">
-        <stop offset="0" stop-color="#d6c9ae"/><stop offset=".45" stop-color="#b0a085"/><stop offset=".8" stop-color="#95866c"/><stop offset="1" stop-color="#776953"/>
+        <stop offset="0" stop-color="#f6e3a4"/><stop offset=".45" stop-color="#d8b25c"/><stop offset=".8" stop-color="#b48c3a"/><stop offset="1" stop-color="#8a6624"/>
       </radialGradient>
       <radialGradient id="waxRecess" cx=".42" cy=".36" r=".75">
-        <stop offset="0" stop-color="#cbbda2"/><stop offset=".7" stop-color="#b4a589"/><stop offset="1" stop-color="#9b8c72"/>
+        <stop offset="0" stop-color="#ecd088"/><stop offset=".7" stop-color="#cfa752"/><stop offset="1" stop-color="#ab8436"/>
       </radialGradient>
       <filter id="sealRelief" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
         <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="b"/>
-        <feDiffuseLighting in="b" surfaceScale="3.4" diffuseConstant="1.2" lighting-color="#bfb094" result="d"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting>
-        <feSpecularLighting in="b" surfaceScale="3.4" specularConstant=".42" specularExponent="14" lighting-color="#fbf1df" result="s"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting>
+        <feDiffuseLighting in="b" surfaceScale="3.4" diffuseConstant="1.2" lighting-color="#d8b462" result="d"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting>
+        <feSpecularLighting in="b" surfaceScale="3.4" specularConstant=".42" specularExponent="14" lighting-color="#fff3cc" result="s"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting>
         <feComposite in="s" in2="d" operator="arithmetic" k2="1" k3="1" result="ds"/>
         <feComposite in="ds" in2="SourceAlpha" operator="in"/>
       </filter>
       <filter id="sealSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
       <filter id="waxGrain" x="0" y="0" width="100%" height="100%">
         <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="9"/>
-        <feColorMatrix values="0 0 0 0 .42 0 0 0 0 .37 0 0 0 0 .3 0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/>
+        <feColorMatrix values="0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .12 0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/>
       </filter>
       <clipPath id="recessClip"><ellipse cx="61" cy="75" rx="43" ry="57"/></clipPath>
     </defs>
-    <path d="${d}" transform="translate(2 6)" fill="#3c2e1a" opacity=".38" filter="url(#sealSoft)"/>
+    <path d="${d}" transform="translate(2 6)" fill="#3c2a0e" opacity=".38" filter="url(#sealSoft)"/>
     <path d="${d}" fill="url(#waxBody)"/>
     <path d="${d}" fill="#fff" filter="url(#waxGrain)"/>
     <g filter="url(#sealRelief)"><path fill-rule="evenodd" fill="#fff" d="${d} M61 18 a43 57 0 1 0 0.01 0Z"/></g>
     <ellipse cx="61" cy="75" rx="43" ry="57" fill="url(#waxRecess)"/>
-    <g clip-path="url(#recessClip)"><ellipse cx="62.5" cy="77" rx="43" ry="57" fill="none" stroke="#5a4628" stroke-opacity=".2" stroke-width="4" filter="url(#sealSoft)"/></g>
+    <g clip-path="url(#recessClip)"><ellipse cx="62.5" cy="77" rx="43" ry="57" fill="none" stroke="#5c4012" stroke-opacity=".22" stroke-width="4" filter="url(#sealSoft)"/></g>
     <g filter="url(#sealRelief)"><ellipse cx="61" cy="75" rx="38.5" ry="52.5" fill="none" stroke="#fff" stroke-width="2"/></g>
     <g transform="translate(61 75) scale(1.14) translate(-58 -80)">
     <g filter="url(#sealRelief)">
@@ -244,14 +244,14 @@ function sealSVG() {
       <path d="M76 68C71 65 70 57 74 49C80 56 81 63 76 68Z" fill="#fff"/>
       <path d="M76 68C72 68 70 64 71 61M76 68C80 67 82 64 81 60" fill="none" stroke="#fff" stroke-width="1.5"/>
     </g>
-    <g fill="none" stroke="#6e5c40" stroke-opacity=".5" stroke-width=".65" stroke-linecap="round">
+    <g fill="none" stroke="#6e4f1a" stroke-opacity=".5" stroke-width=".65" stroke-linecap="round">
       <path d="M38 96C45 97 51 99 56 102"/><path d="M60 100C66 97 72 95 78 94"/>
       <circle cx="49" cy="61" r="3"/><circle cx="49" cy="61" r="6"/>
       ${petals()}
       <path d="M67 56C65 51 65 45 66 40M76 66C74 61 74 56 75 51M36 95C44 98 50 100 56 102M60 100C66 96 73 94 80 93"/>
       <path d="M49 44V53M60 57L54 59M56 72L52 66M42 72L46 66M38 57L44 59M44.5 46.5L47 53M54 47L51 53M60 64L54.5 62M38 64L43.5 62"/>
     </g>
-    <g fill="#7d6a4b" fill-opacity=".5"><circle cx="48" cy="60" r=".8"/><circle cx="50.5" cy="61.5" r=".8"/><circle cx="48.6" cy="63" r=".8"/></g>
+    <g fill="#7d5a22" fill-opacity=".5"><circle cx="48" cy="60" r=".8"/><circle cx="50.5" cy="61.5" r=".8"/><circle cx="48.6" cy="63" r=".8"/></g>
     </g>
   </svg>`;
 }
