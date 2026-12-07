@@ -514,9 +514,7 @@ document.fonts && document.fonts.ready.then(() => { if (!env.classList.contains(
 
 /* ---------- Music ---------- */
 const audio = $("#audio");
-const player = $("#player");
 const fab = $("#musicFab");
-const playLabel = $(".play-label");
 let audioMissing = false;
 audio.src = CONFIG.music;
 audio.addEventListener("error", () => {
@@ -525,9 +523,7 @@ audio.addEventListener("error", () => {
   setPlaying(false);
 });
 function setPlaying(on) {
-  player.classList.toggle("playing", on);
   fab.classList.toggle("paused", !on);
-  playLabel.textContent = on ? "NOW PLAYING" : "CLICK TO PLAY";
   fab.setAttribute("aria-label", on ? "Pause music" : "Play music");
 }
 function playMusic() {
@@ -538,7 +534,6 @@ function toggleMusic() {
   if (audio.paused) playMusic();
   else { audio.pause(); setPlaying(false); }
 }
-player.addEventListener("click", toggleMusic);
 fab.addEventListener("click", toggleMusic);
 
 /* ---------- WhatsApp contacts (numbers come from the server, not from this file) ---------- */

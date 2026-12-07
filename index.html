@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/envelope/flap.webp" as="image">
   <link rel="preload" href="assets/envelope/bottom.jpg" as="image">
   <link rel="stylesheet" href="style.css?v=26">
-  <link rel="preload" href="script.js?v=41" as="script">
+  <link rel="preload" href="script.js?v=42" as="script">
 </head>
 <body class="locked">
 
@@ -56,28 +56,8 @@
       </div>
     </section>
 
-    <!-- Music player + welcome letter -->
+    <!-- Welcome letter -->
     <section class="welcome paper">
-      <button class="player" id="player" aria-label="Play music">
-        <svg class="sprig" viewBox="0 0 60 100" aria-hidden="true">
-          <g stroke="#b9ac9c" stroke-width=".6">
-            <path d="M44 98 C 40 72 34 46 36 14" fill="none" stroke="#9c8f7c" stroke-width="1"/>
-            <path d="M37 34 C 25 28 15 32 10 42 C 22 45 31 42 37 34 Z" fill="#e7e3d6"/>
-            <path d="M39 56 C 50 50 57 52 60 59 C 52 64 44 62 39 56 Z" fill="#e2ddcf"/>
-            <path d="M40 74 C 30 70 22 73 18 80 C 28 84 36 80 40 74 Z" fill="#e7e3d6"/>
-            <g fill="#fbf7f2"><circle cx="36" cy="12" r="6"/><circle cx="30" cy="8" r="5"/><circle cx="42" cy="8" r="5"/><circle cx="33" cy="17" r="5"/><circle cx="40" cy="17" r="5"/></g>
-            <circle cx="36" cy="12" r="2.2" fill="#eadcc8"/>
-            <g fill="#f6efe9"><circle cx="20" cy="22" r="4"/><circle cx="16" cy="19" r="3.2"/><circle cx="24" cy="19" r="3.2"/><circle cx="20" cy="26" r="3.2"/></g>
-            <circle cx="20" cy="22" r="1.5" fill="#e6d3c3"/>
-          </g>
-        </svg>
-        <span class="record"></span>
-        <span class="sleeve">
-          <img data-photo="sleeve" alt="">
-          <span class="note">&#9835;</span>
-        </span>
-      </button>
-      <p class="play-label">CLICK TO PLAY</p>
 
       <div class="frame-card" data-frame data-reveal>
         <h3 class="display title" data-bind="welcome.title" data-letters="ltr"></h3>
@@ -167,6 +147,6 @@
   <button class="music-fab" id="musicFab" aria-label="Pause music">&#9835;</button>
   <audio id="audio" loop preload="none"></audio>
 
-  <script src="script.js?v=41"></script>
+  <script src="script.js?v=42"></script>
 </body>
 </html>
