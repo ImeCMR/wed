@@ -70,11 +70,11 @@ function lockPage(wrong, origin) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Sewmini &amp; Imesh</title>
-<meta name="description" content="You're invited to our wedding · 20.01.2027">
+<meta name="description" content="You're invited to our wedding">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${origin}/">
 <meta property="og:title" content="Sewmini &amp; Imesh">
-<meta property="og:description" content="You're invited to our wedding · 20.01.2027">
+<meta property="og:description" content="You're invited to our wedding">
 <meta property="og:image" content="${origin}/share/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

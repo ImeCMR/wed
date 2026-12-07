@@ -535,6 +535,17 @@ function toggleMusic() {
   else { audio.pause(); setPlaying(false); }
 }
 fab.addEventListener("click", toggleMusic);
+// Pause when the guest switches app/tab or locks the phone; resume when they come back
+let resumeOnReturn = false;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    resumeOnReturn = !audio.paused;
+    if (resumeOnReturn) { audio.pause(); setPlaying(false); }
+  } else if (resumeOnReturn) {
+    resumeOnReturn = false;
+    playMusic();
+  }
+});
 
 /* ---------- WhatsApp contacts (numbers come from the server, not from this file) ---------- */
 fetch("/api/contacts")
