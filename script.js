@@ -214,15 +214,15 @@ function sealSVG() {
         <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="9"/>
         <feColorMatrix values="0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .12 0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/>
       </filter>
-      <clipPath id="recessClip"><ellipse cx="61" cy="75" rx="51" ry="65"/></clipPath>
+      <clipPath id="recessClip"><ellipse cx="61" cy="75" rx="55" ry="69"/></clipPath>
     </defs>
     <path d="${d}" transform="translate(2 6)" fill="#3c2a0e" opacity=".38" filter="url(#sealSoft)"/>
     <path d="${d}" fill="url(#waxBody)"/>
     <path d="${d}" fill="#fff" filter="url(#waxGrain)"/>
-    <g filter="url(#sealRelief)"><path fill-rule="evenodd" fill="#fff" d="${d} M61 10 a51 65 0 1 0 0.01 0Z"/></g>
-    <ellipse cx="61" cy="75" rx="51" ry="65" fill="url(#waxRecess)"/>
-    <g clip-path="url(#recessClip)"><ellipse cx="62.5" cy="77" rx="51" ry="65" fill="none" stroke="#5c4012" stroke-opacity=".22" stroke-width="4" filter="url(#sealSoft)"/></g>
-    <g filter="url(#sealRelief)"><ellipse cx="61" cy="75" rx="46.5" ry="60.5" fill="none" stroke="#fff" stroke-width="2"/></g>
+    <g filter="url(#sealRelief)"><path fill-rule="evenodd" fill="#fff" d="${d} M61 6 a55 69 0 1 0 0.01 0Z"/></g>
+    <ellipse cx="61" cy="75" rx="55" ry="69" fill="url(#waxRecess)"/>
+    <g clip-path="url(#recessClip)"><ellipse cx="62.5" cy="77" rx="55" ry="69" fill="none" stroke="#5c4012" stroke-opacity=".22" stroke-width="4" filter="url(#sealSoft)"/></g>
+    <g filter="url(#sealRelief)"><ellipse cx="61" cy="75" rx="51" ry="65" fill="none" stroke="#fff" stroke-width="2"/></g>
     <g transform="translate(61 75) scale(1.14) translate(-58 -80)">
     <g filter="url(#sealRelief)">
       <path d="M57 128C58 116 56 104 58 92C59 84 57 78 52 72" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
