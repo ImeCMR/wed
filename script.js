@@ -11,7 +11,7 @@ const CONFIG = {
 
   welcome: {
     title: "Dear Family & Friends",
-    text: "We’re so excited to share this special moment of our lives with you. Here you’ll find all the details about our big day — from the ceremony and reception to travel information, accommodations, and more.",
+    text: "We’re so excited to share this special moment of our lives with you. Here you’ll find all the details about our big day, from the ceremony and reception to the venue, directions, and more.",
     signoff: "With Love,",
   },
 
