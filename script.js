@@ -190,14 +190,8 @@ $$(".monogram").forEach((m) => (m.innerHTML = monogramSVG()));
 
 /* ---------- Wax seal: lit relief in gold wax ---------- */
 function sealSVG() {
-  // irregular wax outline
-  const r = rng(5);
-  let d = "";
-  for (let k = 0; k <= 72; k++) {
-    const t = (k / 72) * Math.PI * 2;
-    const wob = 1 + 0.018 * Math.sin(3 * t + 1.3) + 0.012 * Math.sin(7 * t + 0.4) + (r() - 0.5) * 0.006;
-    d += (k ? "L" : "M") + f1(61 + 59 * wob * Math.cos(t)) + " " + f1(75 + 73 * wob * Math.sin(t));
-  }
+  // smooth oval outline
+  const d = "M2 75a59 73 0 1 0 118 0a59 73 0 1 0 -118 0Z";
   const petalD = "M0 -3C-8.5 -4 -12 -10.5 -9 -15.5C-6.5 -19.5 -2.2 -18.6 0 -16.6C2.2 -18.6 6.5 -19.5 9 -15.5C12 -10.5 8.5 -4 0 -3Z";
   const petals = (attrs = "") => [0, 72, 144, 216, 288].map((rot) => `<path transform="translate(49 61) rotate(${rot})" d="${petalD}"${attrs}/>`).join("");
   return `<svg viewBox="-6 -6 134 162" aria-hidden="true">
