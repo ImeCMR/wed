@@ -410,3 +410,6 @@ html { overflow-y: scroll; }
 /* WhatsApp numbers in the RSVP section: plain text, one per line */
 .contacts { margin: -8px 0 14px; }
 .contacts p { margin: 0; font-family: var(--f-geo); font-size: 12px; letter-spacing: .08em; line-height: 1.6; color: var(--ink); }
+
+/* Venue date line in bold */
+.date-line { font-weight: 700; color: var(--ink); }
