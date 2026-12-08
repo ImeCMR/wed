@@ -10,7 +10,7 @@ const CONFIG = {
   envelopeTagline: "A Letter From Our Hearts",
 
   welcome: {
-    title: "Dear Family & Friends",
+    title: "To Our Loved Ones\n& Honoured Guests",
     text: "We’re delighted to share this special moment of our lives with you. Below you’ll find all the details of our memorable day.",
     signoff: "With Love,",
   },
