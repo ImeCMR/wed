@@ -11,7 +11,7 @@ const CONFIG = {
 
   welcome: {
     title: "Dear Family & Friends",
-    text: "We’re so excited to share this special moment of our lives with you. Here you’ll find all the details about our big day, from the ceremony and reception to the venue, directions, and more.",
+    text: "We’re delighted to share this special moment of our lives with you. Below you’ll find all the details of our memorable day.",
     signoff: "With Love,",
   },
 
@@ -261,7 +261,7 @@ $("#openBtn").innerHTML = sealSVG();
   const days = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
   html += "<span></span>".repeat(first);
   // hand-drawn heart: one stroke, start and end crossing at the top-left lobe
-  const heart = `<svg viewBox="0 0 40 36"><path d="M23 10.5C20 3 9.5 1.8 6.2 8.2C3 14.5 9.5 21.5 20.5 32.5C30.5 22.5 37.5 14.5 34.5 7.5C31.5 1.2 22.5 2 19.6 9.4C19 11 18.8 12.6 19.4 14" fill="none" stroke="#c8202f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const heart = `<svg viewBox="0 0 40 36"><path d="M23 10.5C20 3 9.5 1.8 6.2 8.2C3 14.5 9.5 21.5 20.5 32.5C30.5 22.5 37.5 14.5 34.5 7.5C31.5 1.2 22.5 2 19.6 9.4C19 11 18.8 12.6 19.4 14" fill="none" stroke="#c8202f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   for (let i = 1; i <= days; i++) html += `<span class="day${i === d.getDate() ? " hit" : ""}">${i}${i === d.getDate() ? heart : ""}</span>`;
   $("#calGrid").innerHTML = html;
 
